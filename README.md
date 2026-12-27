@@ -7,7 +7,7 @@ To quote [白川静](https://ja.wikipedia.org/wiki/%E7%99%BD%E5%B7%9D%E9%9D%99):
 ## 正字 criteria
 The selection is done by comparing the reference material from Japan (大漢和辞典), China (漢語大字典) and Taiwan (教育部異體字字典). If a majority consensus cannot be achieved or the selected form breaks the 六書 formation (e.g. 脆脃) then the primary sources are referenced as well.
 
-Since the focus of the project is around the Japanese language, modern Japanese sources are taken into account. Characters that have developed a new/specialized meaning (e.g. 吊弔, 咲笑) or characters that overlap with another currently used character with a different meaning (e.g. 芸藝, 余餘) are kept. Characters considered 俗字/新字 or characters that overlap with another character that has a different meaning but is not in use (e.g. 痺痹, 唇脣) are replaced. Concerning characters that are just a re-arrangement of components (e.g. 羣群, 蟆蟇), only the modern form is kept.
+Since the focus of the project is around the Japanese language, modern Japanese sources are taken into account. Characters that have developed a new/specialized meaning (e.g. 吊弔, 咲笑) or characters that overlap with another currently used character with a different meaning (e.g. 芸藝, 余餘) are kept. For 新字 this overlap is measured rather than judged by hand (see source/overlap). Characters considered 俗字/新字 or characters that overlap with another character that has a different meaning but is not in use (e.g. 痺痹, 唇脣) are replaced. Concerning characters that are just a re-arrangement of components (e.g. 羣群, 蟆蟇), only the modern form is kept.
 
 In order to guarantee the correct shape of glyphs, characters not conforming to [I.Font Project's Inherited Glyphs standard](https://github.com/ichitenfont/inheritedglyphs/blob/master/Readme_eng.md) are replaced accordingly (e.g. 研硏, 屛屏, 俱倶).
 
@@ -101,5 +101,7 @@ variety of kanji/hanzi lists ranging from government standards to kanji aptitude
 variety of 異体字 tables
 - source/jukugo
 words extracted from a variety of 国語/漢和辞典
+- source/overlap
+characters that are not replaced because they overlap with another character: the list, the script that decides which 新字 belong on it, and the scores of every 新字
 - source/font
 files/documents needed to replicate I.MingSeiji.ttf
