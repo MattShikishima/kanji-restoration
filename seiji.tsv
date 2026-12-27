@@ -38,7 +38,7 @@
 乾			JIS 第1水準漢字	
 亀	龜*	○	JIS 第1水準漢字	*CJK Compatibility Ideograph, may render incorrectly on unsupported fonts
 了			JIS 第1水準漢字	
-予*	豫	○	JIS 第1水準漢字	*also exists as a separate character
+予			JIS 第1水準漢字	
 争	爭	○	JIS 第1水準漢字	
 事			JIS 第1水準漢字	
 二			JIS 第1水準漢字	
@@ -104,7 +104,7 @@
 佑			JIS 第1水準漢字	
 体*	體	○	JIS 第1水準漢字	*also exists as a separate character but with minimal use
 何			JIS 第1水準漢字	
-余*	餘	○	JIS 第1水準漢字	*also exists as a separate character
+余			JIS 第1水準漢字	
 作			JIS 第1水準漢字	
 佳			JIS 第1水準漢字	
 併			JIS 第1水準漢字	
@@ -367,7 +367,7 @@
 叫			JIS 第1水準漢字	
 召			JIS 第1水準漢字	
 可			JIS 第1水準漢字	
-台*	臺	○	JIS 第1水準漢字	*also exists as a separate character but with minimal use
+台			JIS 第1水準漢字	
 叱	𠮟		JIS 第1水準漢字	
 史			JIS 第1水準漢字	
 右			JIS 第1水準漢字	
@@ -816,7 +816,7 @@
 廻			JIS 第1水準漢字	
 廼	迺		JIS 第1水準漢字	
 廿			JIS 第1水準漢字	
-弁*	辨瓣辯	○	JIS 第1水準漢字	*also exists as a separate character and is the simplified form of multiple characters
+弁			JIS 第1水準漢字	
 弄			JIS 第1水準漢字	
 弊			JIS 第1水準漢字	
 式			JIS 第1水準漢字	
@@ -1367,7 +1367,7 @@
 櫨			JIS 第1水準漢字	
 欄	欄*	○	JIS 第1水準漢字	*CJK Compatibility Ideograph, may render incorrectly on unsupported fonts
 欝	鬱		JIS 第1水準漢字	
-欠*	缺	○	JIS 第1水準漢字	*also exists as a separate character
+欠			JIS 第1水準漢字	
 次			JIS 第1水準漢字	
 欣			JIS 第1水準漢字	
 欧	歐	○	JIS 第1水準漢字	
@@ -2051,7 +2051,7 @@
 繰			JIS 第1水準漢字	
 纂			JIS 第1水準漢字	
 纏			JIS 第1水準漢字	
-缶*	罐	○	JIS 第1水準漢字	*also exists as a separate character but with minimal use
+缶			JIS 第1水準漢字	
 罪			JIS 第1水準漢字	
 罫			JIS 第1水準漢字	
 置			JIS 第1水準漢字	
@@ -2186,7 +2186,7 @@
 芯			JIS 第1水準漢字	
 花			JIS 第1水準漢字	
 芳			JIS 第1水準漢字	
-芸*	藝	○	JIS 第1水準漢字	*also exists as a separate character but with minimal use
+芸			JIS 第1水準漢字	
 芹			JIS 第1水準漢字	
 芽	芽*	○	JIS 第1水準漢字	*CJK Compatibility Ideograph, may render incorrectly on unsupported fonts
 苅	刈		JIS 第1水準漢字	
@@ -2966,7 +2966,7 @@
 龍			JIS 第1水準漢字	
 丐			JIS 第2水準漢字	
 丕			JIS 第2水準漢字	
-丗	世		JIS 第2水準漢字	
+丗			JIS 第2水準漢字	
 个			JIS 第2水準漢字	
 丱			JIS 第2水準漢字	
 丶			JIS 第2水準漢字	
@@ -3126,7 +3126,7 @@
 凵			JIS 第2水準漢字	
 凾	函		JIS 第2水準漢字	
 刄	刃		JIS 第2水準漢字	
-刋	刊		JIS 第2水準漢字	
+刋			JIS 第2水準漢字	
 刎			JIS 第2水準漢字	
 刔			JIS 第2水準漢字	
 刧	劫		JIS 第2水準漢字	
@@ -3143,7 +3143,7 @@
 剩			JIS 第2水準漢字	
 剪			JIS 第2水準漢字	
 剱	劍		JIS 第2水準漢字	
-剳	箚		JIS 第2水準漢字	
+剳			JIS 第2水準漢字	
 剴			JIS 第2水準漢字	
 剽			JIS 第2水準漢字	
 剿			JIS 第2水準漢字	
