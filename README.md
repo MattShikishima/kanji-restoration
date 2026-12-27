@@ -95,6 +95,8 @@ first proper hanzi dictionary
 list of characters with their corresponding 正字
 - I.MingSeiji.ttf
 [I.Font Project](https://github.com/ichitenfont/inheritedglyphs/blob/master/Readme_eng.md)'s [I.Ming font](https://github.com/ichitenfont/I.Ming) but modified so that only 正字 can be displayed. The purpose of the I.Ming font is to display only correct character **shapes** (傳承字形) for etymological and historical accuracy. For some forms the more correct but more archaic alternate form has been used instead (based on I.Ming Project's Inherited Glyph Standardization Document). See /source/font.
+- I.MingSeijiMono.ttf
+fixed-width version for programs that only accept fixed-width Japanese fonts, such as many visual novels. Built from I.MingSeiji.ttf with source/font/make_mono.py
 - source/standards
 variety of kanji/hanzi lists ranging from government standards to kanji aptitude tests
 - source/itaiji
