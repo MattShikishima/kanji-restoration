@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Build I.Ming Seiji Mono, the fixed-width version of the font, for programs that only accept
+"""Build I.Ming Seiji S Mono, the fixed-width version of the font, for programs that only accept
 fixed-width Japanese fonts (many visual novels).
 
-  python3 make_mono.py I.MingSeiji.ttf WIDTHS.ttf OUTPUT.ttf
+  python3 make_mono.py I.MingSeijiS.ttf WIDTHS.ttf OUTPUT.ttf
 
 WIDTHS.ttf is a version that still has its GSUB table (I.MingSeiji 1.0 or I.Ming), used only to
 look up which glyphs are the half-width, full-width and vertical forms. Needs fontTools.
@@ -21,9 +21,9 @@ from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import TTFont
 
 HALF, FULL = 1024, 2048
-NAMES = {0x409: ("I.Ming Seiji Mono", "I.Ming Seiji"), 0x404: ("一點明體正字 等寬", "一點明體正字"),
-         0x411: ("一点明朝正字 等幅", "一点明朝正字"), 0x804: ("一点明体正字 等宽", "一点明体正字"),
-         0: ("I.Ming Seiji Mono", "I.Ming Seiji")}
+NAMES = {0x409: ("I.Ming Seiji S Mono", "I.Ming Seiji S"), 0x404: ("一點明體正字S 等寬", "一點明體正字S"),
+         0x411: ("一点明朝正字S 等幅", "一点明朝正字S"), 0x804: ("一点明体正字S 等宽", "一点明体正字S"),
+         0: ("I.Ming Seiji S Mono", "I.Ming Seiji S")}
 
 
 def sjis_bytes(c):
@@ -98,7 +98,7 @@ def main():
     for r in font["name"].names:
         full, old = NAMES[r.langID]; s = r.toUnicode()
         if r.nameID in (1, 4): r.string = s.replace(old, full)
-        elif r.nameID in (3, 6): r.string = s.replace("I.MingSeiji", "I.MingSeijiMono")
+        elif r.nameID in (3, 6): r.string = s.replace("I.MingSeijiS", "I.MingSeijiSMono")
 
     options = subset.Options(name_IDs=["*"], name_languages=["*"], name_legacy=True, legacy_cmap=True, glyph_names=False,
                              notdef_outline=True, hinting=True, recalc_bounds=True, drop_tables=["DSIG"], layout_features=["vert"])
