@@ -5,15 +5,19 @@ fixed-width Japanese fonts (many visual novels).
   python3 make_mono.py I.MingSeiji.ttf WIDTHS.ttf OUTPUT.ttf
 
 WIDTHS.ttf is a version that still has its GSUB table (I.MingSeiji 1.0 or I.Ming), used only to
-look up which glyphs are the half-width and full-width forms. Needs fontTools.
+look up which glyphs are the half-width, full-width and vertical forms. Needs fontTools.
 
 Every character becomes half an em or one em wide, following Shift-JIS: one byte is half-width, two
 bytes full-width. The font's own half-width and full-width glyphs are used where it has them;
 Greek, Cyrillic and other leftovers are centred in their cell. Nothing else is redrawn. The line
 height is set to exactly one em, like other fixed-width Japanese fonts.
+
+The forms for vertical text (、。っ and so on) are connected again through a GSUB table that holds
+only the "vert" feature. Without it, punctuation and small kana stay where horizontal text has them.
 """
 import copy, sys, unicodedata
 from fontTools import subset
+from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.ttLib import TTFont
 
 HALF, FULL = 1024, 2048
@@ -77,13 +81,27 @@ def main():
                 if new[c]: t.cmap[code] = new[c]
                 else: t.cmap.pop(code, None)
 
+    vertical, best = {}, font.getBestCmap()
+    for old, form_ in forms(widths, "vert").items():
+        for c in (c for c, name in source.items() if name == old and c in best):
+            base = best[c]
+            if hmtx[base][0] != FULL or base == form_: continue             # half-width or combining
+            if form_ not in glyf.glyphs:
+                g = copy.deepcopy(widths["glyf"][form_]); g.expand(widths["glyf"]); assert not g.isComposite(), form_
+                g.removeHinting(); glyf[form_] = g; hmtx[form_] = widths["hmtx"][form_]
+            assert hmtx[form_][0] == FULL and vertical.setdefault(base, form_) == form_, form_
+    font.setGlyphOrder(glyf.glyphOrder)
+    systems = "".join(f"languagesystem {s} dflt;\n" for s in ("DFLT", "hani", "kana", "latn"))
+    rules = "".join(f"  sub \\{a} by \\{b};\n" for a, b in vertical.items())
+    addOpenTypeFeaturesFromString(font, f"{systems}feature vert {{\n{rules}}} vert;\n", tables=["GSUB"])
+
     for r in font["name"].names:
         full, old = NAMES[r.langID]; s = r.toUnicode()
         if r.nameID in (1, 4): r.string = s.replace(old, full)
         elif r.nameID in (3, 6): r.string = s.replace("I.MingSeiji", "I.MingSeijiMono")
 
     options = subset.Options(name_IDs=["*"], name_languages=["*"], name_legacy=True, legacy_cmap=True, glyph_names=False,
-                             notdef_outline=True, hinting=True, recalc_bounds=True, drop_tables=["DSIG"], layout_features=[])
+                             notdef_outline=True, hinting=True, recalc_bounds=True, drop_tables=["DSIG"], layout_features=["vert"])
     s = subset.Subsetter(options); s.populate(unicodes=font.getBestCmap()); s.subset(font)     # drop unreachable glyphs
 
     os2, hhea, post = font["OS/2"], font["hhea"], font["post"]
